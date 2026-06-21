@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh auth *)",
+      "Bash(npm --version)",
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "mcp__Claude_in_Chrome__navigate",
+      "Bash(git --version)",
+      "Bash(git config *)",
+      "Bash(gh --version)",
+      "Bash(winget install *)",
+      "Bash(ls \"C:/Program Files/GitHub CLI/\" 2>&1)",
+      "PowerShell(Start-Process powershell -ArgumentList '-Command', 'winget install --id GitHub.cli --source winget -e' -Verb RunAs)",
+      "PowerShell(Stop-Process -Name msiexec -Force -ErrorAction SilentlyContinue)"
+    ]
+  }
+}

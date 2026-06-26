@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitcoin Minute</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0a0a;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: #f7931a;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    header p {
+      color: #aaa;
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+
+    #video-container {
+      width: 100%;
+      max-width: 800px;
+      position: relative;
+    }
+
+    #player-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 0 40px rgba(247, 147, 26, 0.3);
+    }
+
+    #player-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 12px;
+    }
+
+    #status {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.9rem;
+      color: #aaa;
+      min-height: 24px;
+      transition: opacity 0.5s;
+    }
+
+    #status span {
+      color: #f7931a;
+      font-weight: bold;
+    }
+
+    .transition-overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #0a0a0a;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s;
+      z-index: 10;
+    }
+
+    .transition-overlay.visible {
+      opacity: 1;
+    }
+
+    .transition-overlay p {
+      font-size: 1.2rem;
+      color: #f7931a;
+      margin-bottom: 8px;
+    }
+
+    .transition-overlay small {
+      color: #aaa;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      margin-top: 30px;
+      color: #444;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>&#8383; Bitcoin Minute</h1>
+    <p>Watch the short — then the full story plays automatically.</p>
+  </header>
+
+  <div id="video-container">
+    <div id="player-wrapper">
+      <div id="player"></div>
+      <div class="transition-overlay" id="overlay">
+        <p>Loading full video...</p>
+        <small>The full episode is starting now</small>
+      </div>
+    </div>
+    <div id="status">▶ Playing: <span>Bitcoin Minute Short</span></div>
+  </div>
+
+  <footer>Bitcoin Minute &mdash; Bitcoin for the Average Joe</footer>
+
+  <script>
+    const SHORT_ID = 'Usd-9s4pmg0';
+    const LONG_ID  = 'wzwu2oCtZCs';
+
+    let player;
+    let currentVideo = 'short';
+
+    window.onYouTubeIframeAPIReady = function () {
+      player = new YT.Player('player', {
+        videoId: SHORT_ID,
+        playerVars: {
+          autoplay: 1,
+          mute: 1,        // required for autoplay in most browsers
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1,
+        },
+        events: {
+          onReady: onPlayerReady,
+          onStateChange: onPlayerStateChange,
+        }
+      });
+    };
+
+    function onPlayerReady(event) {
+      event.target.playVideo();
+      // Unmute after a short delay (autoplay requires mute; user can unmute)
+      setTimeout(() => {
+        player.unMute();
+        player.setVolume(100);
+      }, 800);
+    }
+
+    function onPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.ENDED && currentVideo === 'short') {
+        transitionToLongForm();
+      }
+    }
+
+    function transitionToLongForm() {
+      currentVideo = 'long';
+
+      const overlay = document.getElementById('overlay');
+      overlay.classList.add('visible');
+
+      document.getElementById('status').innerHTML = '⏳ Loading: <span>Full Episode</span>';
+
+      setTimeout(() => {
+        player.loadVideoById(LONG_ID);
+        overlay.classList.remove('visible');
+        document.getElementById('status').innerHTML = '▶ Now Playing: <span>Full Episode</span>';
+      }, 1200);
+    }
+  </script>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+</body>
+</html>
